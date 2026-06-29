@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Вечерний ритуал</title>
+  <meta name="theme-color" content="#01696f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Ритуал" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./assets/icon-180.png" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@400,500&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] { --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem); --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem); --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem); --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem); --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --color-bg:#f7f6f2; --color-surface:#f9f8f5; --color-surface-2:#fbfbf9; --color-surface-offset:#edeae5; --color-border:#d4d1ca; --color-text:#28251d; --color-text-muted:#6d6a63; --color-primary:#01696f; --color-primary-hover:#0c4e54; --color-primary-highlight:#dceaea; --radius-lg:1rem; --radius-xl:1.25rem; --radius-full:999px; --shadow-sm:0 1px 2px rgba(0,0,0,.06); --shadow-md:0 10px 30px rgba(0,0,0,.10); --font-display:'Boska', Georgia, serif; --font-body:'Satoshi', Inter, sans-serif; }
+    [data-theme="dark"] { --color-bg:#171614; --color-surface:#1c1b19; --color-surface-2:#201f1d; --color-surface-offset:#262421; --color-border:#393836; --color-text:#e0ded8; --color-text-muted:#a19d95; --color-primary:#4f98a3; --color-primary-hover:#66aab4; --color-primary-highlight:#223236; --shadow-sm:0 1px 2px rgba(0,0,0,.18); --shadow-md:0 12px 32px rgba(0,0,0,.34); }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0} html{-webkit-text-size-adjust:none;text-size-adjust:none} body{min-height:100dvh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text);padding:env(safe-area-inset-top) var(--space-4) env(safe-area-inset-bottom)} button,input,textarea{font:inherit;color:inherit} button{border:none;background:none;cursor:pointer} input[type="checkbox"]{accent-color:var(--color-primary)}
+    .app{max-width:760px;margin:0 auto;padding:var(--space-4) 0 var(--space-8)} .top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);padding:var(--space-3) 0 var(--space-5)} .brand{display:flex;gap:var(--space-3);align-items:center}.mark{width:40px;height:40px;color:var(--color-primary)} .eyebrow{font-size:var(--text-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted)} h1{font-size:var(--text-lg);font-weight:700} .theme{min-width:44px;min-height:44px;border-radius:var(--radius-full);background:var(--color-surface);border:1px solid rgba(0,0,0,.08);box-shadow:var(--shadow-sm);display:grid;place-items:center}
+    .hero,.panel{background:var(--color-surface);border:1px solid rgba(0,0,0,.08);border-radius:var(--radius-xl);box-shadow:var(--shadow-md)} .hero{padding:var(--space-6);margin-bottom:var(--space-5)} .hero h2{font-family:var(--font-display);font-size:var(--text-xl);line-height:1.05;max-width:10ch;margin:var(--space-2) 0 var(--space-3)} .hero p,.muted,.ritual-note{color:var(--color-text-muted)} .panel{padding:var(--space-5);margin-bottom:var(--space-4)}
+    .progress-line{display:flex;justify-content:space-between;align-items:end;gap:var(--space-4);margin-bottom:var(--space-3)} .progress-value{font-size:var(--text-lg);font-weight:700} .meter{height:12px;border-radius:999px;overflow:hidden;background:var(--color-surface-offset)} .meter > span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--color-primary), #7fb5ba);transition:width .2s ease}
+    .rituals{display:grid;gap:var(--space-3);margin-top:var(--space-4)} .ritual{display:grid;grid-template-columns:auto 1fr;gap:var(--space-4);align-items:start;padding:var(--space-4);border-radius:var(--radius-lg);background:var(--color-surface-2);border:1px solid rgba(0,0,0,.06)} .ritual.done{background:var(--color-primary-highlight);border-color:rgba(1,105,111,.22)} .ritual-title{font-weight:700} .ritual-time{display:inline-block;margin-top:var(--space-2);font-size:var(--text-xs);padding:.3rem .6rem;border-radius:var(--radius-full);background:var(--color-primary-highlight);color:var(--color-primary)}
+    .chips{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)} .chip{padding:.55rem .85rem;border-radius:var(--radius-full);background:var(--color-surface-offset);border:1px solid rgba(0,0,0,.06);font-size:var(--text-sm)} .notes{width:100%;min-height:140px;margin-top:var(--space-3);padding:var(--space-4);border-radius:var(--radius-lg);border:1px solid var(--color-border);background:var(--color-surface-2)} .actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-4)} .btn{min-height:44px;padding:.8rem 1rem;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:700} .primary{background:var(--color-primary);color:#fff} .secondary{background:var(--color-surface-offset);border:1px solid rgba(0,0,0,.08)}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" fill="none"><path d="M10 25c0-9.4 6.8-16 15.4-16 5.5 0 10.4 2.6 13.2 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M23 14c-4.8 2.6-8 7.7-8 13.5 0 5.1 2.5 9.5 6.4 12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="31.5" cy="28.5" r="5.5" stroke="currentColor" stroke-width="3"/></svg>
+        <div><div class="eyebrow">Домашний экран</div><h1>Вечерний ритуал</h1></div>
+      </div>
+      <button class="theme" id="themeBtn" aria-label="Сменить тему">◐</button>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">Ранний сон 21:00–21:30</div>
+      <h2>Вечер без шума, экрана и лишнего напряжения</h2>
+      <p>Отмечайте шаги перед сном, фиксируйте триггеры и копируйте заметку в дневник или Apple Notes.</p>
+    </section>
+    <section class="panel">
+      <div class="progress-line"><div><div class="eyebrow">Готовность ко сну</div><div class="progress-value" id="progressText">0%</div></div><div class="muted" id="progressCount">0/8</div></div>
+      <div class="meter"><span id="bar"></span></div>
+      <div class="rituals">
+        <label class="ritual"><input type="checkbox" data-ritual><div><div class="ritual-title">Убрать телефон и новости</div><div class="ritual-note">Минимум за час до сна.</div><span class="ritual-time">20:00</span></div></label>
+        <label class="ritual"><input type="checkbox" data-ritual><div><div class="ritual-title">Приглушить свет</div><div class="ritual-note">Тёплый и спокойный свет дома.</div><span class="ritual-time">20:00</span></div></label>
+        <label class="ritual"><input type="checkbox" data-ritual><div><div class="ritual-title">Проветрить спальню</div><div class="ritual-note">Прохлада помогает при приливах.</div><span class="ritual-time">20:05</span></div></label>
+        <label class="ritual"><input type="checkbox" data-ritual><div><div class="ritual-title">Душ / умывание / замедление</div><div class="ritual-note">Телесный сигнал, что день заканчивается.</div><span class="ritual-time">20:10</span></div></label>
+        <label class="ritual"><input type="checkbox" data-ritual><div><div class="ritual-title">Вечерняя схема добавок</div><div class="ritual-note">Только по согласованному плану.</div><span class="ritual-time">20:15</span></div></label>
+        <label class="ritual"><input type="checkbox" data-ritual><div><div class="ritual-title">Дыхание 4‑7‑8 / медитация</div><div class="ritual-note">4–8 циклов для снижения тревоги.</div><span class="ritual-time">20:20</span></div></label>
+        <label class="ritual"><input type="checkbox" data-ritual><div><div class="ritual-title">Короткая запись мыслей</div><div class="ritual-note">Снять внутреннее напряжение перед сном.</div><span class="ritual-time">20:30</span></div></label>
+        <label class="ritual"><input type="checkbox" data-ritual><div><div class="ritual-title">Лечь без возврата в телефон</div><div class="ritual-note">Уже в кровати не открывать ленту.</div><span class="ritual-time">21:00</span></div></label>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="eyebrow">Что мешало сегодня</div>
+      <div class="chips">
+        <button class="chip" type="button">Мысли</button><button class="chip" type="button">Тревога</button><button class="chip" type="button">Приливы</button><button class="chip" type="button">Потливость</button><button class="chip" type="button">Телефон</button><button class="chip" type="button">Поздняя еда</button>
+      </div>
+      <textarea id="notes" class="notes" placeholder="Короткая заметка: давление, тревога, приливы, ночные пробуждения."></textarea>
+      <div class="actions"><button class="btn primary" id="copyBtn" type="button">Скопировать</button><button class="btn secondary" id="resetBtn" type="button">Сбросить</button></div>
+    </section>
+  </div>
+  <script>
+    const root=document.documentElement; let theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'; root.setAttribute('data-theme',theme);
+    const boxes=[...document.querySelectorAll('[data-ritual]')], bar=document.getElementById('bar'), progressText=document.getElementById('progressText'), progressCount=document.getElementById('progressCount');
+    function refresh(){const done=boxes.filter(b=>b.checked).length; const total=boxes.length; const pct=Math.round(done/total*100); progressText.textContent=pct+'%'; progressCount.textContent=`${done}/${total}`; bar.style.width=pct+'%'; boxes.forEach(b=>b.closest('.ritual').classList.toggle('done', b.checked));}
+    boxes.forEach(b=>b.addEventListener('change',refresh)); refresh();
+    document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{ch.classList.toggle('active'); ch.style.background=ch.classList.contains('active')?'var(--color-primary-highlight)':'var(--color-surface-offset)'; ch.style.color=ch.classList.contains('active')?'var(--color-primary)':'var(--color-text)';}));
+    document.getElementById('resetBtn').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false); document.querySelectorAll('.chip.active').forEach(c=>c.click()); document.getElementById('notes').value=''; refresh();});
+    document.getElementById('copyBtn').addEventListener('click',async(e)=>{const active=[...document.querySelectorAll('.chip.active')].map(x=>x.textContent.trim()); const txt=`Вечерний ритуал\nВыполнено: ${boxes.filter(b=>b.checked).length}/${boxes.length}\nТриггеры: ${active.length?active.join(', '):'не отмечены'}\nЗаметки: ${document.getElementById('notes').value||'нет'}`; try{await navigator.clipboard.writeText(txt); e.target.textContent='Скопировано'; setTimeout(()=>e.target.textContent='Скопировать',1400);}catch{document.getElementById('notes').value=txt;}});
+    document.getElementById('themeBtn').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark'; root.setAttribute('data-theme',theme);});
+  </script>
+</body>
+</html>
